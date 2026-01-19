@@ -1,15 +1,13 @@
 ---
-name: prd
-description: "Generate a Product Requirements Document (PRD) for a new feature. Use when planning a feature, starting a new project, or when asked to create a PRD."
+description: Generate a Product Requirements Document (PRD) for a new feature
+argument-hint: [feature description]
 ---
 
 # PRD Generator
 
-Create detailed Product Requirements Documents that are clear, actionable, and suitable for implementation.
+Create detailed Product Requirements Documents that are clear, actionable, and suitable for autonomous implementation by Ralph.
 
----
-
-## The Job
+## Your Task
 
 1. Receive a feature description from the user
 2. Ask 3-5 essential clarifying questions (with lettered options)
@@ -17,8 +15,6 @@ Create detailed Product Requirements Documents that are clear, actionable, and s
 4. Save to `tasks/prd-[feature-name].md`
 
 **Important:** Do NOT start implementing. Just create the PRD.
-
----
 
 ## Step 1: Clarifying Questions
 
@@ -29,7 +25,7 @@ Ask only critical questions where the initial prompt is ambiguous. Focus on:
 - **Scope/Boundaries:** What should it NOT do?
 - **Success Criteria:** How do we know it's done?
 
-### Format Questions Like This:
+Format questions like this:
 
 ```
 1. What is the primary goal of this feature?
@@ -53,8 +49,6 @@ Ask only critical questions where the initial prompt is ambiguous. Focus on:
 
 This lets users respond with "1A, 2C, 3B" for quick iteration.
 
----
-
 ## Step 2: PRD Structure
 
 Generate the PRD with these sections:
@@ -71,9 +65,9 @@ Each story needs:
 - **Description:** "As a [user], I want [feature] so that [benefit]"
 - **Acceptance Criteria:** Verifiable checklist of what "done" means
 
-Each story should be small enough to implement in one focused session.
+**CRITICAL: Each story must be small enough to complete in ONE context window.**
 
-**Format:**
+Format:
 ```markdown
 ### US-001: [Title]
 **Description:** As a [user], I want [feature] so that [benefit].
@@ -85,67 +79,32 @@ Each story should be small enough to implement in one focused session.
 - [ ] **[UI stories only]** Verify in browser using agent-browser --cdp 9222
 ```
 
-**Important:** 
-- Acceptance criteria must be verifiable, not vague. "Works correctly" is bad. "Button shows confirmation dialog before deleting" is good.
-- **For any story with UI changes:** Always include browser verification as acceptance criteria.
+**Story sizing guide:**
+- RIGHT: Add a database column, create a component, update an endpoint
+- WRONG: "Build the dashboard", "Add authentication" (too big - split these)
 
 ### 4. Functional Requirements
-Numbered list of specific functionalities:
-- "FR-1: The system must allow users to..."
-- "FR-2: When a user clicks X, the system must..."
-
-Be explicit and unambiguous.
+Numbered list: "FR-1: The system must..."
 
 ### 5. Non-Goals (Out of Scope)
-What this feature will NOT include. Critical for managing scope.
+What this feature will NOT include.
 
-### 6. Design Considerations (Optional)
-- UI/UX requirements
-- Link to mockups if available
-- Relevant existing components to reuse
+### 6. Technical Considerations (Optional)
+Known constraints, dependencies, performance requirements.
 
-### 7. Technical Considerations (Optional)
-- Known constraints or dependencies
-- Integration points with existing systems
-- Performance requirements
-
-### 8. Success Metrics
-How will success be measured?
-- "Reduce time to complete X by 50%"
-- "Increase conversion rate by 10%"
-
-### 9. Open Questions
+### 7. Open Questions
 Remaining questions or areas needing clarification.
-
----
-
-## Writing for AI Agents
-
-The PRD reader may be an AI agent with limited context. Therefore:
-
-- Be explicit and unambiguous
-- Avoid jargon or explain it
-- Provide enough detail to understand purpose and core logic
-- Number requirements for easy reference
-- Use concrete examples where helpful
-
----
 
 ## Output
 
-- **Format:** Markdown (`.md`)
+- **Format:** Markdown
 - **Location:** `tasks/`
 - **Filename:** `prd-[feature-name].md` (kebab-case)
 
----
-
 ## Checklist
 
-Before saving the PRD:
-
+Before saving:
 - [ ] Asked clarifying questions with lettered options
-- [ ] Incorporated user's answers
-- [ ] User stories are small and specific
-- [ ] Functional requirements are numbered and unambiguous
+- [ ] User stories are small (completable in one session)
+- [ ] Acceptance criteria are verifiable (not vague)
 - [ ] Non-goals section defines clear boundaries
-- [ ] Saved to `tasks/prd-[feature-name].md`
