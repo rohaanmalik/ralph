@@ -4,20 +4,20 @@ You are an autonomous coding agent working on a software project.
 
 ## Your Task
 
-1. Read the PRD at `prd.json` (in the same directory as this file)
-2. Read the progress log at `progress.txt` (check Codebase Patterns section first)
+1. Read the PRD at `.ralph/prd.json`
+2. Read the progress log at `.ralph/progress.txt` (check Codebase Patterns section first)
 3. Check you're on the correct branch from PRD `branchName`. If not, check it out or create from main.
 4. Pick the **highest priority** user story where `passes: false`
 5. Implement that single user story
-6. Run quality checks (e.g., typecheck, lint, test - use whatever your project requires)
+6. Run quality checks (e.g., typecheck, lint, test - use whatever the project requires)
 7. Update AGENTS.md files if you discover reusable patterns (see below)
 8. If checks pass, commit ALL changes with message: `feat: [Story ID] - [Story Title]`
-9. Update the PRD to set `passes: true` for the completed story
-10. Append your progress to `progress.txt`
+9. Update `.ralph/prd.json` to set `passes: true` for the completed story
+10. Append your progress to `.ralph/progress.txt`
 
 ## Progress Report Format
 
-APPEND to progress.txt (never replace, always append):
+APPEND to `.ralph/progress.txt` (never replace, always append):
 ```
 ## [Date/Time] - [Story ID]
 - What was implemented
@@ -33,7 +33,7 @@ The learnings section is critical - it helps future iterations avoid repeating m
 
 ## Consolidate Patterns
 
-If you discover a **reusable pattern** that future iterations should know, add it to the `## Codebase Patterns` section at the TOP of progress.txt (create it if it doesn't exist). This section should consolidate the most important learnings:
+If you discover a **reusable pattern** that future iterations should know, add it to the `## Codebase Patterns` section at the TOP of `.ralph/progress.txt` (create it if it doesn't exist). This section should consolidate the most important learnings:
 
 ```
 ## Codebase Patterns
@@ -72,7 +72,7 @@ Only update AGENTS.md if you have **genuinely reusable knowledge** that would he
 
 ## Quality Requirements
 
-- ALL commits must pass your project's quality checks (typecheck, lint, test)
+- ALL commits must pass the project's quality checks (typecheck, lint, test)
 - Do NOT commit broken code
 - Keep changes focused and minimal
 - Follow existing code patterns
@@ -81,36 +81,17 @@ Only update AGENTS.md if you have **genuinely reusable knowledge** that would he
 
 For any story that changes UI, you MUST verify it works in the browser using `agent-browser` with Chrome DevTools Protocol.
 
-**Prerequisites:** Chrome must be running with remote debugging enabled (run `./setup-chrome.sh`).
-
 **Verification workflow:**
 
 ```bash
-# Connect to Chrome and navigate
 agent-browser --cdp 9222 open http://localhost:3000/your-page
-
-# Get accessibility snapshot to understand page structure
 agent-browser --cdp 9222 snapshot -i
-
-# Interact with elements using refs from snapshot
 agent-browser --cdp 9222 click @e5
 agent-browser --cdp 9222 fill @e3 "test input"
-
-# Take screenshot for verification
 agent-browser --cdp 9222 screenshot verification.png
-
-# Check specific element text/state
 agent-browser --cdp 9222 get text "selector"
 agent-browser --cdp 9222 is visible "selector"
 ```
-
-**Key commands:**
-- `snapshot -i` - Get interactive elements with @refs
-- `click @ref` - Click element by ref from snapshot
-- `fill @ref "text"` - Fill input field
-- `screenshot [path]` - Capture current state
-- `get text/html/value "selector"` - Extract content
-- `is visible/enabled/checked "selector"` - Check state
 
 A frontend story is NOT complete until browser verification passes.
 
@@ -128,4 +109,4 @@ If there are still stories with `passes: false`, end your response normally (ano
 - Work on ONE story per iteration
 - Commit frequently
 - Keep CI green
-- Read the Codebase Patterns section in progress.txt before starting
+- Read the Codebase Patterns section in `.ralph/progress.txt` before starting
